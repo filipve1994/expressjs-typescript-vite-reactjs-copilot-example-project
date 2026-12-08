@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://jsonresume.org/schema.json",
+  "title": "JSON Resume schema",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string", "format": "uri" },
+    "basics": { "type": "object", "properties": {
+      "name": { "type": "string" }, "label": { "type": "string" }, "image": { "type": "string", "format": "uri" },
+      "email": { "type": "string", "format": "email" }, "phone": { "type": "string" }, "url": { "type": "string", "format": "uri" },
+      "summary": { "type": "string" }, "location": { "type": "object", "properties": {
+        "address": { "type": "string" }, "postalCode": { "type": "string" }, "city": { "type": "string" },
+        "countryCode": { "type": "string" }, "region": { "type": "string" }
+      } }, "profiles": { "type": "array", "items": { "type": "object", "properties": {
+        "network": { "type": "string" }, "username": { "type": "string" }, "url": { "type": "string", "format": "uri" }
+      } } }
+    } },
+    "work": { "$ref": "#/definitions/work" }, "volunteer": { "$ref": "#/definitions/volunteer" },
+    "education": { "$ref": "#/definitions/education" }, "awards": { "$ref": "#/definitions/awards" },
+    "certificates": { "$ref": "#/definitions/certificates" }, "publications": { "$ref": "#/definitions/publications" },
+    "skills": { "$ref": "#/definitions/skills" }, "languages": { "$ref": "#/definitions/languages" },
+    "interests": { "$ref": "#/definitions/interests" }, "references": { "$ref": "#/definitions/references" },
+    "projects": { "$ref": "#/definitions/projects" }, "meta": { "type": "object" }
+  },
+  "definitions": {
+    "date": { "type": "string", "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$" },
+    "work": { "type": "array", "items": { "type": "object", "properties": {
+      "name": { "type": "string" }, "position": { "type": "string" }, "url": { "type": "string", "format": "uri" },
+      "startDate": { "$ref": "#/definitions/date" }, "endDate": { "$ref": "#/definitions/date" }, "summary": { "type": "string" },
+      "highlights": { "type": "array", "items": { "type": "string" } }
+    } } },
+    "volunteer": { "type": "array", "items": { "type": "object", "properties": { "organization": { "type": "string" }, "position": { "type": "string" }, "url": { "type": "string", "format": "uri" }, "startDate": { "$ref": "#/definitions/date" }, "endDate": { "$ref": "#/definitions/date" }, "summary": { "type": "string" }, "highlights": { "type": "array", "items": { "type": "string" } } } } },
+    "education": { "type": "array", "items": { "type": "object", "properties": { "institution": { "type": "string" }, "url": { "type": "string", "format": "uri" }, "area": { "type": "string" }, "studyType": { "type": "string" }, "startDate": { "$ref": "#/definitions/date" }, "endDate": { "$ref": "#/definitions/date" }, "score": { "type": "string" }, "courses": { "type": "array", "items": { "type": "string" } } } } },
+    "awards": { "type": "array", "items": { "type": "object", "properties": { "title": { "type": "string" }, "date": { "$ref": "#/definitions/date" }, "awarder": { "type": "string" }, "summary": { "type": "string" } } } },
+    "certificates": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "date": { "$ref": "#/definitions/date" }, "issuer": { "type": "string" }, "url": { "type": "string", "format": "uri" } } } },
+    "publications": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "publisher": { "type": "string" }, "releaseDate": { "$ref": "#/definitions/date" }, "url": { "type": "string", "format": "uri" }, "summary": { "type": "string" } } } },
+    "skills": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "level": { "type": "string" }, "keywords": { "type": "array", "items": { "type": "string" } } } } },
+    "languages": { "type": "array", "items": { "type": "object", "properties": { "language": { "type": "string" }, "fluency": { "type": "string" } } } },
+    "interests": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "keywords": { "type": "array", "items": { "type": "string" } } } } },
+    "references": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "reference": { "type": "string" } } } },
+    "projects": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "startDate": { "$ref": "#/definitions/date" }, "endDate": { "$ref": "#/definitions/date" }, "description": { "type": "string" }, "highlights": { "type": "array", "items": { "type": "string" } }, "url": { "type": "string", "format": "uri" }, "roles": { "type": "array", "items": { "type": "string" } }, "entity": { "type": "string" }, "type": { "type": "string" } } } }
+  },
+  "additionalProperties": true
+}
