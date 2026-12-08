@@ -1,0 +1,5 @@
+vitest.config.ts
+tsconfig.base.json
+apps/api/vitest.config.ts
+apps/api/tests/resume.test.ts
+apps/web/src/test/setup.ts
